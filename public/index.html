@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Catálogo de muestras de exploración planetaria"
+    />
+    <meta name="theme-color" content="#111511" />
+    <title>Atlas · Muestras planetarias</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Atlas, inicio">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-name">ATLAS<span class="brand-separator"> / </span>FIELD NOTES</span>
+        </a>
+        <span class="topbar-note"><span class="signal" aria-hidden="true"></span> CATÁLOGO DE EXPLORACIÓN <span>·</span> SECTOR 07</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy-block">
+          <p class="eyebrow"><span class="eyebrow-index">01</span> ARCHIVO CIENTÍFICO · 04.27° N / 18.03° E</p>
+          <h1 id="page-title">Muestras<br /><span>planetarias.</span></h1>
+          <p class="intro-copy">
+            Materiales recuperados y observaciones de campo. Un registro vivo
+            para seguir cada hallazgo desde la superficie.
+          </p>
+        </div>
+        <div class="planet-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+          <span class="planet-halo"></span>
+          <div class="planet">
+            <span class="planet-ring"></span>
+            <span class="planet-ring-shadow"></span>
+            <span class="planet-crater crater-one"></span>
+            <span class="planet-crater crater-two"></span>
+            <span class="planet-crater crater-three"></span>
+            <span class="planet-crater crater-four"></span>
+          </div>
+          <span class="planet-caption">PLANETA 01 <i>—</i> HABITABLE?</span>
+          <span class="planet-coordinate">18.03° E</span>
+        </div>
+        <div class="intro-stamp" aria-hidden="true">
+          <span>EXPEDICIÓN</span>
+          <strong>07</strong>
+          <span>REGISTRO<br />ABIERTO</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Administrar muestras">
+        <div class="toolbar">
+          <div class="catalog-label">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>CATÁLOGO ACTIVO</span>
+            <span class="count-label">REGISTROS</span>
+            <span id="sample-count" class="count-badge" aria-live="polite">0</span>
+          </div>
+          <div class="api-control">
+            <span class="api-label">CONECTAR VÍA</span>
+            <div class="api-switch" role="group" aria-label="API a utilizar">
+              <button class="api-option active" type="button" data-api="rest" aria-pressed="true">
+                REST
+              </button>
+              <button class="api-option" type="button" data-api="graphql" aria-pressed="false">
+                GraphQL
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+        <div class="content-grid">
+          <section class="sample-list-panel" aria-labelledby="list-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-index">A</span> REGISTROS DE CAMPO</p>
+                <h2 id="list-heading">Muestras <span class="heading-mark" aria-hidden="true">↘</span></h2>
+              </div>
+              <button id="refresh-button" class="icon-button" type="button" aria-label="Actualizar catálogo">
+                <span>Actualizar</span><b aria-hidden="true">↻</b>
+              </button>
+            </div>
+            <div id="sample-list" class="sample-list" aria-live="polite" aria-busy="false"></div>
+          </section>
+
+          <section class="form-panel" aria-labelledby="form-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-index">B</span> FICHA DE CAMPO</p>
+                <h2 id="form-heading">Nueva muestra</h2>
+              </div>
+              <span class="form-index">N.º <strong id="form-index">01</strong></span>
+            </div>
+
+            <form id="sample-form">
+              <label>
+                <span>Nombre de la muestra <i>*</i></span>
+                <input
+                  name="title"
+                  type="text"
+                  minlength="3"
+                  maxlength="150"
+                  placeholder="Ej. Basalto vítreo"
+                  autocomplete="off"
+                  required
+                />
+              </label>
+
+              <label>
+                <span>Descripción científica <i>*</i></span>
+                <textarea
+                  name="description"
+                  maxlength="1000"
+                  rows="3"
+                  placeholder="Describe el hallazgo y sus características..."
+                  required
+                ></textarea>
+              </label>
+
+              <div class="field-row">
+                <label>
+                  <span>Estado</span>
+                  <select name="status">
+                    <option value="Quarantined">En cuarentena</option>
+                    <option value="Scanning">En análisis</option>
+                    <option value="Cataloged">Catalogada</option>
+                    <option value="Decommissioned">Retirada</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Sector <i>*</i></span>
+                  <select name="sector" required>
+                    <option value="Cráter Norte">Cráter Norte</option>
+                    <option value="Subsuelo Alpha">Subsuelo Alpha</option>
+                    <option value="Zona Abisal">Zona Abisal</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                <span>Propiedades <i>*</i> <small>(Ctrl/Cmd para varias)</small></span>
+                <select name="properties" multiple size="4" required aria-describedby="properties-help">
+                  <option value="Radioactive">Radioactiva</option>
+                  <option value="Organic">Orgánica</option>
+                  <option value="Crystalline">Cristalina</option>
+                  <option value="Volatile">Volátil</option>
+                </select>
+                <span id="properties-help" class="field-hint">Elige una o más; en escritorio, mantén Ctrl o Cmd para combinar.</span>
+              </label>
+
+              <label>
+                <span>Fecha de recolección <small>(opcional)</small></span>
+                <input name="collectedAt" type="datetime-local" />
+              </label>
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit">
+                  <span id="submit-label">Guardar muestra</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
+                <button id="cancel-edit" class="text-button" type="button" hidden>
+                  Cancelar edición
+                </button>
+              </div>
+              <p class="required-note"><i>*</i> Campos obligatorios</p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>ATLAS <i>·</i> DIVISIÓN DE INVESTIGACIÓN</span>
+        <span>DATOS DE CATÁLOGO <i>·</i> USO INTERNO</span>
+      </footer>
+    </main>
+  </body>
+</html>

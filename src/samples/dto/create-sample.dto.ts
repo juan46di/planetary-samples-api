@@ -10,6 +10,7 @@ import {
   MinLength,
   ValidateIf,
 } from 'class-validator';
+import { Field, InputType } from '@nestjs/graphql';
 import {
   ExplorationSector,
   SampleProperty,
@@ -20,8 +21,10 @@ import {
  * Objeto de transferencia de datos (DTO) para registrar una nueva muestra
  * geológica o anomalía biológica en el catálogo científico.
  */
+@InputType('CreateSampleInput')
 export class CreateSampleDto {
   /** Título breve y descriptivo de la muestra (entre 3 y 150 caracteres). */
+  @Field(() => String)
   @IsString()
   @IsNotEmpty()
   @MinLength(3)
@@ -29,6 +32,7 @@ export class CreateSampleDto {
   title: string;
 
   /** Descripción científica detallada del hallazgo (máximo 1000 caracteres). */
+  @Field(() => String)
   @IsString()
   @IsNotEmpty()
   @MaxLength(1000)
@@ -39,10 +43,12 @@ export class CreateSampleDto {
    * {@link SampleStatus.QUARANTINED} por defecto; rechaza explícitamente `null`.
    */
   @ValidateIf((_, value) => value !== undefined)
+  @Field(() => SampleStatus, { nullable: true })
   @IsEnum(SampleStatus)
   status?: SampleStatus;
 
   /** Lista no vacía de propiedades únicas detectadas en la muestra. */
+  @Field(() => [SampleProperty])
   @IsArray()
   @ArrayNotEmpty()
   @ArrayUnique()
@@ -54,10 +60,12 @@ export class CreateSampleDto {
    * asignará la fecha actual; rechaza explícitamente `null`.
    */
   @ValidateIf((_, value) => value !== undefined)
+  @Field(() => String, { nullable: true })
   @IsISO8601()
   collectedAt?: string;
 
   /** Sector o bioma planetario donde se recolectó la muestra. */
+  @Field(() => ExplorationSector)
   @IsEnum(ExplorationSector)
   sector: ExplorationSector;
 }
